@@ -464,7 +464,7 @@ function unlockAudio(){
     if(audio.state!=='running') audio.resume().catch(()=>{});
   }catch(e){console.warn('Audio unavailable',e);}
 }
-const guideAudio=Object.fromEntries(['inhale','exhale','hold','rest','natural','complete','preview'].map(key=>{const a=new Audio('/vr/audio/'+key+'.mp3');a.preload='auto';a.volume=.82;return [key,a];}));
+const guideAudio=Object.fromEntries(['inhale','exhale','hold','rest','natural','complete','preview'].map(key=>{const a=new Audio('/vr/audio/'+key+'.mp3?v=2');a.preload='auto';a.volume=.82;return [key,a];}));
 function cancelVoice(){Object.values(guideAudio).forEach(a=>{a.pause();try{a.currentTime=0;}catch{}});voiceRef=null;}
 function speak(message){if(!sound)return;const key=message.startsWith('Gently breathe in')?'inhale':message.startsWith('Slowly breathe out')?'exhale':message.startsWith('Pause')?'hold':message.startsWith('Rest')?'rest':message.startsWith('Breathe naturally')?'natural':message.startsWith('Well done')?'complete':message.startsWith('Let your shoulders')?'preview':null;if(!key)return;cancelVoice();const a=guideAudio[key];voiceRef=a;a.play().catch(e=>console.warn('Recorded guide unavailable',e));}
 const guideMenu=$('guideVoice');guideMenu.replaceChildren(new Option('Heart · STILL guide','heart'));guideMenu.disabled=true;
